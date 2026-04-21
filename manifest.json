@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "AMA Vote Helper",
+  "version": "0.1.0",
+  "description": "Adds fill-all voting controls and popup-driven auto voting to the AMA site.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.theamas.com/*",
+    "https://*.theamas.com/*",
+    "https://*.votenow.tv/*"
+  ],
+  "action": {
+    "default_title": "AMA Vote Helper",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.theamas.com/*",
+        "https://*.theamas.com/*",
+        "https://*.votenow.tv/*"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "js": [
+        "shared/constants.js",
+        "shared/utils.js",
+        "shared/dom.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "shared/constants.js",
+        "shared/utils.js",
+        "shared/dom.js"
+      ],
+      "matches": [
+        "https://www.theamas.com/*",
+        "https://*.theamas.com/*",
+        "https://*.votenow.tv/*"
+      ]
+    }
+  ]
+}

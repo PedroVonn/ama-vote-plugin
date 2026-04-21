@@ -1,0 +1,12 @@
+{
+  "name": "ama-vote-helper",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chrome extension that streamlines American Music Awards voting.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "jsdom": "^24.1.3"
+  }
+}

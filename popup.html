@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>AMA Vote Helper</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup-shell">
+      <section class="hero-card">
+        <p class="eyebrow">AMA Vote Helper</p>
+        <h1>Give the clicks to the extension.</h1>
+        <p class="hero-copy">
+          Save your stan list, inject a one-tap fill button on the page, and run category voting in sequence.
+        </p>
+      </section>
+
+      <section class="panel-card">
+        <div class="panel-head">
+          <h2>Voting Priority</h2>
+          <button type="button" id="refresh-nominees" class="ghost-button">Refresh page nominees</button>
+        </div>
+
+        <form id="settings-form" class="settings-grid">
+          <label class="field">
+            <span>Favorite</span>
+            <input id="favorite" name="favorite" list="page-nominees" placeholder="Type or pick a nominee">
+          </label>
+          <label class="field">
+            <span>Backup 1</span>
+            <input id="backup1" name="backup1" list="page-nominees" placeholder="Used if favorite is missing">
+          </label>
+          <label class="field">
+            <span>Backup 2</span>
+            <input id="backup2" name="backup2" list="page-nominees" placeholder="Used if backup 1 is missing">
+          </label>
+          <label class="field">
+            <span>Do Not Vote 1</span>
+            <input id="disliked1" name="disliked1" list="page-nominees" placeholder="Excluded from random fallback">
+          </label>
+          <label class="field">
+            <span>Do Not Vote 2</span>
+            <input id="disliked2" name="disliked2" list="page-nominees" placeholder="Excluded from random fallback">
+          </label>
+          <label class="field">
+            <span>Do Not Vote 3</span>
+            <input id="disliked3" name="disliked3" list="page-nominees" placeholder="Excluded from random fallback">
+          </label>
+        </form>
+
+        <datalist id="page-nominees"></datalist>
+      </section>
+
+      <section class="panel-card status-card">
+        <div class="panel-head">
+          <h2>Run Controls</h2>
+          <p id="nominee-count" class="caption">No nominees loaded from the page yet.</p>
+        </div>
+
+        <div class="actions-row">
+          <button type="button" id="start-auto-vote" class="primary-button">Start Auto Vote</button>
+          <button type="button" id="stop-auto-vote" class="secondary-button">Stop</button>
+        </div>
+
+        <div class="status-box">
+          <p class="status-label">Status</p>
+          <p id="status-title" class="status-title">Idle</p>
+          <p id="status-meta" class="status-meta">Open the AMA voting page in the active tab to begin.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="shared/constants.js"></script>
+    <script src="shared/utils.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
