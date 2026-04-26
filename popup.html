@@ -8,71 +8,91 @@
   </head>
   <body>
     <main class="popup-shell">
-      <section class="hero-card">
-        <p class="eyebrow">AMA Vote Helper</p>
-        <h1>Give the clicks to the extension.</h1>
-        <p class="hero-copy">
-          Save your stan list, inject a one-tap fill button on the page, and run category voting in sequence.
+      <section class="intro" aria-labelledby="intro-title">
+        <div class="brand-icon" aria-hidden="true">♪</div>
+        <h1 id="intro-title">Save your finger from clicking on “+” multiple times</h1>
+        <p class="feature-note">
+          <span aria-hidden="true">✓</span>
+          Now there’s a “GIVE ALL VOTES” button in each voting panel!
         </p>
       </section>
 
-      <section class="panel-card">
-        <div class="panel-head">
-          <h2>Voting Priority</h2>
-          <button type="button" id="refresh-nominees" class="ghost-button">Refresh page nominees</button>
+      <div class="separator" aria-hidden="true"><span></span></div>
+
+      <section class="automation" aria-labelledby="automation-title">
+        <div class="automation-title">
+          <span id="automation-title">Or you can let me do all the votings</span>
+          <span class="help-wrap">
+            <button type="button" class="help-button" aria-label="How automatic voting works" aria-describedby="help-tooltip">?</button>
+            <span id="help-tooltip" class="help-tooltip" role="tooltip">
+              Tell me your fav, then click “DO ALL THE VOTINGS AT ONCE”. I’ll pick your fav when they’re in a category, try your backups if not, and choose someone random if none are there. I won’t pick anyone you ask me to skip.
+            </span>
+          </span>
         </div>
 
-        <form id="settings-form" class="settings-grid">
-          <label class="field">
-            <span>Favorite</span>
-            <input id="favorite" name="favorite" list="page-nominees" placeholder="Type or pick a nominee">
-          </label>
-          <label class="field">
-            <span>Backup 1</span>
-            <input id="backup1" name="backup1" list="page-nominees" placeholder="Used if favorite is missing">
-          </label>
-          <label class="field">
-            <span>Backup 2</span>
-            <input id="backup2" name="backup2" list="page-nominees" placeholder="Used if backup 1 is missing">
-          </label>
-          <label class="field">
-            <span>Do Not Vote 1</span>
-            <input id="disliked1" name="disliked1" list="page-nominees" placeholder="Excluded from random fallback">
-          </label>
-          <label class="field">
-            <span>Do Not Vote 2</span>
-            <input id="disliked2" name="disliked2" list="page-nominees" placeholder="Excluded from random fallback">
-          </label>
-          <label class="field">
-            <span>Do Not Vote 3</span>
-            <input id="disliked3" name="disliked3" list="page-nominees" placeholder="Excluded from random fallback">
-          </label>
-        </form>
+        <button type="button" id="start-auto-vote" class="primary-action">
+          <span class="play-icon" aria-hidden="true">▶</span>
+          <span class="action-copy">
+            <strong id="action-title">DO ALL THE VOTINGS AT ONCE</strong>
+            <small id="action-subtitle">Click to run</small>
+          </span>
+        </button>
 
-        <datalist id="page-nominees"></datalist>
+        <p id="run-feedback" class="run-feedback" role="status" aria-live="polite"></p>
       </section>
 
-      <section class="panel-card status-card">
-        <div class="panel-head">
-          <h2>Run Controls</h2>
-          <p id="nominee-count" class="caption">No nominees loaded from the page yet.</p>
-        </div>
-
-        <div class="actions-row">
-          <button type="button" id="start-auto-vote" class="primary-button">Start Auto Vote</button>
-          <button type="button" id="stop-auto-vote" class="secondary-button">Stop</button>
-        </div>
-
-        <div class="status-box">
-          <p class="status-label">Status</p>
-          <p id="status-title" class="status-title">Idle</p>
-          <p id="status-meta" class="status-meta">Open the AMA voting page in the active tab to begin.</p>
-        </div>
+      <section class="artist-fields" aria-label="Artist preferences">
+        <form id="settings-form" class="settings-grid">
+          <label class="field">
+            <span>Your favorite artist*</span>
+            <span class="artist-input">
+              <span class="field-icon" aria-hidden="true">♡</span>
+              <input id="favorite" name="favorite" autocomplete="off" required placeholder="Type an artist you love">
+            </span>
+          </label>
+          <label class="field">
+            <span>Second choice (optional)</span>
+            <span class="artist-input">
+              <span class="field-icon" aria-hidden="true">☆</span>
+              <input id="backup1" name="backup1" autocomplete="off" placeholder="Who’s your backup?">
+            </span>
+          </label>
+          <label class="field">
+            <span>Third choice (optional)</span>
+            <span class="artist-input">
+              <span class="field-icon" aria-hidden="true">☆</span>
+              <input id="backup2" name="backup2" autocomplete="off" placeholder="And your third pick?">
+            </span>
+          </label>
+          <label class="field">
+            <span>Skip 1 (optional)</span>
+            <span class="artist-input">
+              <span class="field-icon" aria-hidden="true">⊘</span>
+              <input id="disliked1" name="disliked1" autocomplete="off" placeholder="Who should we skip?">
+            </span>
+          </label>
+          <label class="field">
+            <span>Skip 2 (optional)</span>
+            <span class="artist-input">
+              <span class="field-icon" aria-hidden="true">⊘</span>
+              <input id="disliked2" name="disliked2" autocomplete="off" placeholder="Another one to skip?">
+            </span>
+          </label>
+          <label class="field">
+            <span>Skip 3 (optional)</span>
+            <span class="artist-input">
+              <span class="field-icon" aria-hidden="true">⊘</span>
+              <input id="disliked3" name="disliked3" autocomplete="off" placeholder="Anyone else to skip?">
+            </span>
+          </label>
+          <div id="artist-suggestions" class="suggestions-menu" hidden></div>
+        </form>
       </section>
     </main>
 
     <script src="shared/constants.js"></script>
     <script src="shared/utils.js"></script>
+    <script src="shared/artists.js"></script>
     <script src="popup.js"></script>
   </body>
 </html>

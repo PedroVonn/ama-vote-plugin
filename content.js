@@ -14,13 +14,13 @@
     getAccordionButtons,
     getPanelForButton,
     getCategoryLabel,
+    isCategoryComplete,
     getRemainingVotes,
     getNomineeOptions,
     getPlusButton,
     getVoteButton,
     getNomineePanelHeading,
-    findOpenNomineePanel,
-    getVisibleNomineeNames
+    findOpenNomineePanel
   } = api;
 
   const runtimeState = {
@@ -29,6 +29,9 @@
     chosenNominee: '',
     lastError: ''
   };
+
+  const AUTO_VOTE_MAX_FAILURES = 3;
+  const AUTO_VOTE_RETRY_DELAY_MS = 5000;
 
   const automationState = {
     stopRequested: false,
@@ -65,17 +68,42 @@
     return Object.assign({}, runtimeState);
   }
 
+  function getErrorMessage(error) {
+    return error instanceof Error ? error.message : String(error || 'Unknown error');
+  }
+
+  function logDetailedError(message, error) {
+    if (typeof console !== 'undefined' && console.error) {
+      console.error('[AMA Vote Helper] ' + message, error && error.stack ? error.stack : error);
+    }
+  }
+
   function updateState(patch) {
     Object.assign(runtimeState, patch);
     renderHud();
   }
 
   function stopWithError(error) {
+    logDetailedError('Auto voting failed.', error);
     updateState({
       status: RUN_STATUSES.ERROR,
-      lastError: error instanceof Error ? error.message : String(error || 'Unknown error')
+      lastError: getErrorMessage(error)
     });
     automationState.stopRequested = false;
+  }
+
+  async function waitBeforeRetry(milliseconds) {
+    const retryAt = Date.now() + milliseconds;
+
+    while (Date.now() < retryAt) {
+      if (automationState.stopRequested) {
+        return false;
+      }
+
+      await wait(Math.min(250, retryAt - Date.now()));
+    }
+
+    return !automationState.stopRequested;
   }
 
   function getHud() {
@@ -102,7 +130,7 @@
       automationState.stopRequested = true;
       updateState({
         status: RUN_STATUSES.STOPPED,
-        lastError: 'Stopped by user.'
+        lastError: 'Stopped.'
       });
     });
 
@@ -129,26 +157,26 @@
     stopButton.hidden = runtimeState.status !== RUN_STATUSES.RUNNING;
 
     const labelMap = {
-      [RUN_STATUSES.RUNNING]: 'Auto voting in progress',
-      [RUN_STATUSES.STOPPED]: 'Auto voting stopped',
-      [RUN_STATUSES.ERROR]: 'Auto voting failed',
-      [RUN_STATUSES.COMPLETE]: 'Auto voting complete'
+      [RUN_STATUSES.RUNNING]: 'Voting now...',
+      [RUN_STATUSES.STOPPED]: 'Stopped',
+      [RUN_STATUSES.ERROR]: 'Something needs attention',
+      [RUN_STATUSES.COMPLETE]: 'Done'
     };
 
     statusLabel.textContent = labelMap[runtimeState.status] || runtimeState.status;
 
     const metaParts = [];
     if (runtimeState.currentCategory) {
-      metaParts.push('Category: ' + runtimeState.currentCategory);
+      metaParts.push('Now on ' + runtimeState.currentCategory);
     }
     if (runtimeState.chosenNominee) {
-      metaParts.push('Nominee: ' + runtimeState.chosenNominee);
+      metaParts.push('Picking ' + runtimeState.chosenNominee);
     }
     if (runtimeState.lastError) {
       metaParts.push(runtimeState.lastError);
     }
 
-    meta.textContent = metaParts.join(' | ') || 'Waiting for the next action.';
+    meta.textContent = metaParts.join(' | ') || 'Following your picks.';
   }
 
   function scheduleButtonRefresh() {
@@ -200,7 +228,7 @@
 
     const label = button.textContent;
     button.disabled = true;
-    button.textContent = 'Filling...';
+    button.textContent = 'Giving votes...';
 
     try {
       await fillAllVotesInPanel(panel);
@@ -236,7 +264,7 @@
     const fillButton = document.createElement('button');
     fillButton.type = 'button';
     fillButton.className = 'ama-vote-helper-fill-all';
-    fillButton.textContent = 'Give All Votes';
+    fillButton.textContent = 'GIVE ALL VOTES';
     fillButton.addEventListener('click', () => {
       handleManualFill(fillButton).catch(stopWithError);
     });
@@ -283,7 +311,12 @@
       }
 
       const heading = getNomineePanelHeading(panel);
-      return api.normalizeName(heading) === api.normalizeName(nominee.name) ? panel : null;
+      const normalizedHeading = api.normalizeName(heading);
+      const expectedNames = [nominee.name, nominee.title]
+        .map(api.normalizeName)
+        .filter(Boolean);
+
+      return expectedNames.includes(normalizedHeading) ? panel : null;
     }, 5000, 25, 'The nominee vote panel did not open.');
   }
 
@@ -317,6 +350,10 @@
     const buttons = getAccordionButtons(document);
 
     for (let index = 0; index < buttons.length; index += 1) {
+      if (isCategoryComplete(buttons[index])) {
+        continue;
+      }
+
       const panel = await ensureCategoryOpen(buttons[index]);
       const remaining = getRemainingVotes(panel);
 
@@ -356,7 +393,7 @@
       if (automationState.stopRequested) {
         updateState({
           status: RUN_STATUSES.STOPPED,
-          lastError: 'Stopped by user.'
+          lastError: 'Stopped.'
         });
         automationState.stopRequested = false;
         return;
@@ -369,8 +406,13 @@
         throw new Error('The AMA category list changed unexpectedly during auto voting.');
       }
 
-      const categoryPanel = await ensureCategoryOpen(categoryButton);
       const categoryLabel = getCategoryLabel(categoryButton);
+
+      if (isCategoryComplete(categoryButton)) {
+        continue;
+      }
+
+      const categoryPanel = await ensureCategoryOpen(categoryButton);
       const remaining = getRemainingVotes(categoryPanel);
 
       if (remaining === null) {
@@ -401,7 +443,7 @@
       if (automationState.stopRequested) {
         updateState({
           status: RUN_STATUSES.STOPPED,
-          lastError: 'Stopped by user.'
+          lastError: 'Stopped.'
         });
         automationState.stopRequested = false;
         return;
@@ -426,6 +468,44 @@
     automationState.stopRequested = false;
   }
 
+  async function runAutoVoteWithRetries(rawSettings) {
+    for (let failureCount = 0; failureCount < AUTO_VOTE_MAX_FAILURES;) {
+      try {
+        await runAutoVote(rawSettings);
+        return;
+      } catch (error) {
+        failureCount += 1;
+        logDetailedError('Auto vote failure ' + failureCount + ' of ' + AUTO_VOTE_MAX_FAILURES + '.', error);
+
+        if (failureCount >= AUTO_VOTE_MAX_FAILURES) {
+          throw new Error(
+            'I tried ' + AUTO_VOTE_MAX_FAILURES + ' times and had to stop. Last message: ' + getErrorMessage(error)
+          );
+        }
+
+        updateState({
+          status: RUN_STATUSES.RUNNING,
+          lastError: 'Something got stuck. Trying again in ' +
+            Math.round(AUTO_VOTE_RETRY_DELAY_MS / 1000) + ' seconds.'
+        });
+
+        if (!await waitBeforeRetry(AUTO_VOTE_RETRY_DELAY_MS)) {
+          updateState({
+            status: RUN_STATUSES.STOPPED,
+            lastError: 'Stopped.'
+          });
+          automationState.stopRequested = false;
+          return;
+        }
+
+        updateState({
+          status: RUN_STATUSES.RUNNING,
+          lastError: ''
+        });
+      }
+    }
+  }
+
   function handleMessage(message, sendResponse) {
     if (!message || !message.type) {
       sendResponse({ ok: false, error: 'Missing message type.' });
@@ -438,10 +518,6 @@
     }
 
     switch (message.type) {
-      case MESSAGE_TYPES.GET_PAGE_NOMINEES:
-        sendResponse({ ok: true, nominees: getVisibleNomineeNames(document) });
-        return;
-
       case MESSAGE_TYPES.GET_RUN_STATUS:
         sendResponse({ ok: true, runStatus: getRunStatus() });
         return;
@@ -450,7 +526,7 @@
         automationState.stopRequested = true;
         updateState({
           status: RUN_STATUSES.STOPPED,
-          lastError: 'Stopped by user.'
+          lastError: 'Stopped.'
         });
         sendResponse({ ok: true, runStatus: getRunStatus() });
         return;
@@ -469,7 +545,7 @@
           lastError: ''
         });
 
-        runAutoVote(message.settings)
+        runAutoVoteWithRetries(message.settings)
           .catch(stopWithError)
           .finally(() => {
             scheduleButtonRefresh();

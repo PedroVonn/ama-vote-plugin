@@ -29,30 +29,50 @@
     );
   }
 
+  function containsNormalizedName(value, expected) {
+    const normalizedValue = normalizeName(value);
+    const normalizedExpected = normalizeName(expected);
+
+    return Boolean(
+      normalizedValue &&
+      normalizedExpected &&
+      (' ' + normalizedValue + ' ').includes(' ' + normalizedExpected + ' ')
+    );
+  }
+
+  function equalsNormalizedName(value, expected) {
+    const normalizedValue = normalizeName(value);
+    const normalizedExpected = normalizeName(expected);
+
+    return Boolean(normalizedValue && normalizedExpected && normalizedValue === normalizedExpected);
+  }
+
+  function nomineeMatchesName(nominee, expected) {
+    return [nominee.name, nominee.title].some((value) => containsNormalizedName(value, expected));
+  }
+
   function chooseNominee(nominees, settings, randomFn) {
     if (!Array.isArray(nominees) || nominees.length === 0) {
       return null;
     }
 
     const pickRandom = typeof randomFn === 'function' ? randomFn : Math.random;
-    const byName = new Map();
-
-    for (const nominee of nominees) {
-      const normalized = normalizeName(nominee.name);
-      if (normalized && !byName.has(normalized)) {
-        byName.set(normalized, nominee);
-      }
-    }
 
     for (const key of ['favorite', 'backup1', 'backup2']) {
-      const normalized = normalizeName(settings[key]);
-      if (normalized && byName.has(normalized)) {
-        return byName.get(normalized);
+      const configuredName = settings[key];
+      const nominee = configuredName && (
+        nominees.find((option) => [option.name, option.title].some((value) => equalsNormalizedName(value, configuredName))) ||
+        nominees.find((option) => nomineeMatchesName(option, configuredName))
+      );
+      if (nominee) {
+        return nominee;
       }
     }
 
     const disliked = buildDislikedSet(settings);
-    const allowed = nominees.filter((nominee) => !disliked.has(normalizeName(nominee.name)));
+    const allowed = nominees.filter(
+      (nominee) => !Array.from(disliked).some((name) => nomineeMatchesName(nominee, name))
+    );
     const pool = allowed.length > 0 ? allowed : nominees;
     const index = Math.min(pool.length - 1, Math.floor(pickRandom() * pool.length));
 

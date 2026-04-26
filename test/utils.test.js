@@ -25,6 +25,36 @@ test('chooseNominee uses favorite then backups before fallback', () => {
   );
 });
 
+test('chooseNominee matches an artist name inside nominee title or subtitle', () => {
+  const nominees = [
+    { name: 'Song A', title: 'Song A' },
+    { name: 'Song B', title: 'Song B by Doechii and Tyler, The Creator' },
+    { name: 'Taylor Swift', title: 'The Life of a Showgirl' }
+  ];
+
+  assert.equal(
+    utils.chooseNominee(nominees, { favorite: 'Doechii' }).title,
+    'Song B by Doechii and Tyler, The Creator'
+  );
+
+  assert.equal(
+    utils.chooseNominee(nominees, { favorite: 'Taylor Swift' }).title,
+    'The Life of a Showgirl'
+  );
+});
+
+test('chooseNominee prefers exact matches before substring matches', () => {
+  const nominees = [
+    { name: 'Taylor Swift & Post Malone', title: 'Fortnight' },
+    { name: 'Taylor Swift', title: 'The Life of a Showgirl' }
+  ];
+
+  assert.equal(
+    utils.chooseNominee(nominees, { favorite: 'Taylor Swift' }).title,
+    'The Life of a Showgirl'
+  );
+});
+
 test('chooseNominee excludes disliked artists from random fallback when possible', () => {
   const nominees = [
     { name: 'Artist A' },
@@ -35,6 +65,21 @@ test('chooseNominee excludes disliked artists from random fallback when possible
   const pick = utils.chooseNominee(
     nominees,
     { disliked1: 'Artist A', disliked2: 'Artist B' },
+    () => 0
+  );
+
+  assert.equal(pick.name, 'Artist C');
+});
+
+test('chooseNominee excludes disliked artists by title or subtitle substring', () => {
+  const nominees = [
+    { name: 'Song A', title: 'Song A by Artist A and Artist B' },
+    { name: 'Artist C', title: 'Song C' }
+  ];
+
+  const pick = utils.chooseNominee(
+    nominees,
+    { disliked1: 'Artist B' },
     () => 0
   );
 

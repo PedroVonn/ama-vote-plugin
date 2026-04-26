@@ -19,11 +19,35 @@ test('getNomineeOptions extracts names and slugs from nominee cards', () => {
   assert.equal(nominees[0].name, 'Alex Warren');
 });
 
+test('getNomineeOptions uses card subtitle as the artist name when present', () => {
+  const html = [
+    '<a data-nominee="the-life-of-a-showgirl" href="/album/the-life-of-a-showgirl">',
+    loadFixture('ama_structure/htmls/card_with_a_subtitle.html'),
+    '</a>'
+  ].join('');
+  const dom = new JSDOM(html);
+  const nominees = domHelpers.getNomineeOptions(dom.window.document);
+
+  assert.equal(nominees.length, 1);
+  assert.equal(nominees[0].name, 'Taylor Swift');
+  assert.equal(nominees[0].title.includes('Life of a Showgirl'), true);
+});
+
 test('getRemainingVotes parses category remaining votes from DOM fixtures', () => {
   const html = loadFixture('ama_structure/htmls/next_category_container.html');
   const dom = new JSDOM(html);
 
   assert.equal(domHelpers.getRemainingVotes(dom.window.document), 59);
+});
+
+test('isCategoryComplete detects finished accordion buttons', () => {
+  const finishedHtml = loadFixture('ama_structure/htmls/finished_accordion_button_with_a_check.html');
+  const unfinishedHtml = '<button type="button" data-index="1" aria-expanded="false" aria-controls="accordion-panel-b"><h2>New Artist of the Year</h2><div><svg viewBox="0 0 16 16"></svg></div></button>';
+  const dom = new JSDOM(finishedHtml + unfinishedHtml);
+  const buttons = domHelpers.getAccordionButtons(dom.window.document);
+
+  assert.equal(domHelpers.isCategoryComplete(buttons[0]), true);
+  assert.equal(domHelpers.isCategoryComplete(buttons[1]), false);
 });
 
 test('findOpenNomineePanel finds the active vote panel and its controls', () => {

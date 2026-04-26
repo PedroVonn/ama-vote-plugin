@@ -5,21 +5,32 @@
     return;
   }
 
-  const { MESSAGE_TYPES, DEFAULT_SETTINGS, STORAGE_KEYS, RUN_STATUSES, mergeSettings } = api;
+  const {
+    MESSAGE_TYPES,
+    DEFAULT_SETTINGS,
+    STORAGE_KEYS,
+    RUN_STATUSES,
+    ARTISTS,
+    mergeSettings,
+    normalizeName
+  } = api;
+
+  const TAYLOR_SWIFT = 'Taylor Swift';
+  const PRIORITY_ARTISTS = [TAYLOR_SWIFT].concat(ARTISTS.filter((artist) => artist !== TAYLOR_SWIFT));
+  const DISLIKED_ARTISTS = ARTISTS.filter((artist) => artist !== TAYLOR_SWIFT);
 
   const elements = {
     form: document.getElementById('settings-form'),
-    datalist: document.getElementById('page-nominees'),
-    refreshNominees: document.getElementById('refresh-nominees'),
+    suggestions: document.getElementById('artist-suggestions'),
     startButton: document.getElementById('start-auto-vote'),
-    stopButton: document.getElementById('stop-auto-vote'),
-    nomineeCount: document.getElementById('nominee-count'),
-    statusTitle: document.getElementById('status-title'),
-    statusMeta: document.getElementById('status-meta')
+    actionTitle: document.getElementById('action-title'),
+    actionSubtitle: document.getElementById('action-subtitle'),
+    runFeedback: document.getElementById('run-feedback')
   };
 
   let saveTimer = null;
   let statusPollTimer = null;
+  let activeSuggestionInput = null;
 
   function getFieldValues() {
     const formData = new FormData(elements.form);
@@ -64,54 +75,104 @@
     return chrome.tabs.sendMessage(tab.id, message);
   }
 
-  function renderNominees(nominees) {
-    elements.datalist.replaceChildren();
+  function getFieldArtistList(input) {
+    return input && input.name && input.name.startsWith('disliked') ? DISLIKED_ARTISTS : PRIORITY_ARTISTS;
+  }
 
-    for (const nominee of nominees) {
-      const option = document.createElement('option');
-      option.value = nominee;
-      elements.datalist.appendChild(option);
+  function getInitials(value) {
+    return normalizeName(value)
+      .split(' ')
+      .filter(Boolean)
+      .map((part) => part[0])
+      .join('');
+  }
+
+  function getSuggestedArtists(input) {
+    const artists = getFieldArtistList(input);
+    const query = normalizeName(input && input.value);
+    const hasExactMatch = artists.some((artist) => normalizeName(artist) === query);
+
+    if (!query || hasExactMatch) {
+      return artists;
     }
 
-    elements.nomineeCount.textContent = nominees.length
-      ? nominees.length + ' nominee suggestion' + (nominees.length === 1 ? '' : 's') + ' loaded from the current page.'
-      : 'No nominee suggestions are available from the current page yet.';
+    return artists.filter((artist) => {
+      const normalizedArtist = normalizeName(artist);
+      return normalizedArtist.startsWith(query) || getInitials(artist).startsWith(query);
+    });
+  }
+
+  function hideSuggestions() {
+    activeSuggestionInput = null;
+    elements.suggestions.hidden = true;
+    elements.suggestions.replaceChildren();
+  }
+
+  function chooseSuggestion(input, artist) {
+    input.value = artist;
+    input.removeAttribute('aria-invalid');
+    elements.runFeedback.textContent = '';
+    scheduleSave();
+    hideSuggestions();
+  }
+
+  function renderArtistOptions(input, artists) {
+    elements.suggestions.replaceChildren();
+
+    for (const artist of artists) {
+      const option = document.createElement('button');
+      option.type = 'button';
+      option.className = 'suggestion-option';
+      option.textContent = artist;
+      option.addEventListener('mousedown', (event) => {
+        event.preventDefault();
+        chooseSuggestion(input, artist);
+      });
+      elements.suggestions.appendChild(option);
+    }
+  }
+
+  function showSuggestions(input) {
+    const artists = getSuggestedArtists(input);
+    if (artists.length === 0) {
+      hideSuggestions();
+      return;
+    }
+
+    activeSuggestionInput = input;
+    input.closest('.field').appendChild(elements.suggestions);
+    renderArtistOptions(input, artists);
+    elements.suggestions.hidden = false;
   }
 
   function renderStatus(runStatus, fallbackMessage) {
     const status = runStatus || { status: RUN_STATUSES.IDLE };
-    const labelMap = {
-      [RUN_STATUSES.IDLE]: 'Idle',
-      [RUN_STATUSES.RUNNING]: 'Auto voting in progress',
-      [RUN_STATUSES.STOPPED]: 'Auto voting stopped',
-      [RUN_STATUSES.ERROR]: 'Auto voting failed',
-      [RUN_STATUSES.COMPLETE]: 'Auto voting complete'
+    const copyMap = {
+      [RUN_STATUSES.IDLE]: ['DO ALL THE VOTINGS AT ONCE', 'Click to run'],
+      [RUN_STATUSES.RUNNING]: ['Voting now...', 'Following your picks'],
+      [RUN_STATUSES.STOPPED]: ['DO ALL THE VOTINGS AT ONCE', 'Click to run'],
+      [RUN_STATUSES.ERROR]: ['Try again', 'Something needs attention'],
+      [RUN_STATUSES.COMPLETE]: ['Done', 'Your votes are finished']
     };
+    const copy = copyMap[status.status] || copyMap[RUN_STATUSES.IDLE];
 
-    elements.statusTitle.textContent = labelMap[status.status] || 'Idle';
+    elements.actionTitle.textContent = copy[0];
+    elements.actionSubtitle.textContent = copy[1];
+    elements.startButton.classList.toggle('is-running', status.status === RUN_STATUSES.RUNNING);
+    elements.startButton.disabled = status.status === RUN_STATUSES.RUNNING;
 
     const metaParts = [];
     if (status.currentCategory) {
-      metaParts.push('Category: ' + status.currentCategory);
+      metaParts.push('Now on ' + status.currentCategory);
     }
     if (status.chosenNominee) {
-      metaParts.push('Nominee: ' + status.chosenNominee);
+      metaParts.push('Picking ' + status.chosenNominee);
     }
     if (status.lastError) {
       metaParts.push(status.lastError);
     }
 
-    elements.statusMeta.textContent = metaParts.join(' | ') || fallbackMessage || 'Ready when the AMA voting page is open.';
-  }
-
-  async function syncNominees() {
-    try {
-      const response = await sendToActiveTab({ type: MESSAGE_TYPES.GET_PAGE_NOMINEES });
-      renderNominees(response && response.ok ? response.nominees || [] : []);
-    } catch (error) {
-      renderNominees([]);
-      renderStatus(null, 'Open the AMA voting page in the active tab to load nominees.');
-    }
+    elements.runFeedback.textContent = metaParts.join(' | ') || fallbackMessage || '';
   }
 
   async function syncRunStatus() {
@@ -119,7 +180,7 @@
       const response = await sendToActiveTab({ type: MESSAGE_TYPES.GET_RUN_STATUS });
       renderStatus(response && response.ok ? response.runStatus : null);
     } catch (error) {
-      renderStatus(null, 'Open the AMA voting page in the active tab to begin.');
+      renderStatus(null);
     }
   }
 
@@ -138,6 +199,15 @@
 
   async function startAutoVote() {
     const settings = mergeSettings(getFieldValues());
+
+    if (!settings.favorite) {
+      const favoriteInput = elements.form.elements.namedItem('favorite');
+      favoriteInput.setAttribute('aria-invalid', 'true');
+      elements.runFeedback.textContent = 'Please choose your favorite artist first.';
+      favoriteInput.focus();
+      return;
+    }
+
     await storageSet(settings);
     const response = await sendToActiveTab({
       type: MESSAGE_TYPES.START_AUTO_VOTE,
@@ -151,9 +221,17 @@
     renderStatus(response.runStatus);
   }
 
-  async function stopAutoVote() {
-    const response = await sendToActiveTab({ type: MESSAGE_TYPES.STOP_AUTO_VOTE });
-    renderStatus(response && response.ok ? response.runStatus : null, 'Stop request sent.');
+  function getFriendlyStartError(error) {
+    const message = error instanceof Error ? error.message : String(error || '');
+    if (
+      message.includes('No active tab') ||
+      message.includes('Receiving end does not exist') ||
+      message.includes('AMA voting controls')
+    ) {
+      return 'Open the AMA voting page first.';
+    }
+
+    return message || 'Something needs attention.';
   }
 
   async function init() {
@@ -161,25 +239,57 @@
     applyFieldValues(stored);
 
     elements.form.addEventListener('input', scheduleSave);
-    elements.refreshNominees.addEventListener('click', () => {
-      syncNominees().catch((error) => {
-        renderStatus(null, error.message);
-      });
+    elements.form.addEventListener('input', (event) => {
+      if (event.target && event.target.matches('input[name]')) {
+        event.target.removeAttribute('aria-invalid');
+        if (event.target.name === 'favorite' && event.target.value.trim()) {
+          elements.runFeedback.textContent = '';
+        }
+        showSuggestions(event.target);
+      }
+    });
+    elements.form.addEventListener('focusin', (event) => {
+      if (event.target && event.target.matches('input[name]')) {
+        showSuggestions(event.target);
+      }
+    });
+    elements.form.addEventListener('click', (event) => {
+      if (event.target && event.target.matches('input[name]')) {
+        showSuggestions(event.target);
+      }
+    });
+    elements.form.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        hideSuggestions();
+      }
+      if (event.key === 'Enter' && activeSuggestionInput) {
+        const firstOption = elements.suggestions.querySelector('.suggestion-option');
+        if (firstOption) {
+          event.preventDefault();
+          chooseSuggestion(activeSuggestionInput, firstOption.textContent);
+        }
+      }
+    });
+    document.addEventListener('mousedown', (event) => {
+      if (
+        activeSuggestionInput &&
+        event.target !== activeSuggestionInput &&
+        !elements.suggestions.contains(event.target)
+      ) {
+        hideSuggestions();
+      }
     });
 
     elements.startButton.addEventListener('click', () => {
       startAutoVote().catch((error) => {
-        renderStatus(null, error.message);
+        renderStatus({
+          status: RUN_STATUSES.ERROR,
+          lastError: getFriendlyStartError(error)
+        });
       });
     });
 
-    elements.stopButton.addEventListener('click', () => {
-      stopAutoVote().catch((error) => {
-        renderStatus(null, error.message);
-      });
-    });
-
-    await Promise.all([syncNominees(), syncRunStatus()]);
+    await syncRunStatus();
     statusPollTimer = window.setInterval(syncRunStatus, 1200);
   }
 

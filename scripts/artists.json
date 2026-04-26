@@ -1,0 +1,710 @@
+{
+  "categories": 50,
+  "cards": 255,
+  "artists": 146,
+  "list": [
+    "4 Non Blondes",
+    "aespa",
+    "Alex Warren",
+    "ATEEZ",
+    "Bad Bunny",
+    "Beéle",
+    "Bella Kay",
+    "benny blanco, Selena Gomez, The Marías",
+    "Benson Boone",
+    "Beyoncé",
+    "BigXthaPlug",
+    "BigXthaPlug, Bailey Zimmerman",
+    "Black Eyed Peas",
+    "BLACKPINK",
+    "Brooks & Dunn",
+    "Bruno Mars",
+    "BTS",
+    "Burna Boy",
+    "Calvin Harris",
+    "Cardi B",
+    "Chris Brown",
+    "Chris Brown, Bryson Tiller",
+    "Clave Especial",
+    "Daniel Caesar",
+    "David Guetta",
+    "David Guetta, Teddy Swims, Tones And I",
+    "Deftones",
+    "Disco Lines, Tinashe",
+    "Doechii",
+    "Don Toliver",
+    "Drake",
+    "Ed Sheeran",
+    "Ella Langley",
+    "ENHYPEN",
+    "EsDeeKid",
+    "F1 The Album",
+    "Fred again..",
+    "Fuerza Regida",
+    "Fuerza Regida, Grupo Frontera",
+    "Geese",
+    "Gigi Perez",
+    "Gloria Estefan",
+    "GloRilla",
+    "Goo Goo Dolls",
+    "Grupo Firme",
+    "Grupo Frontera",
+    "Gunna",
+    "Gunna, Burna Boy",
+    "Harry Styles",
+    "Hazbin Hotel: Season Two",
+    "ILLENIUM",
+    "ILLIT",
+    "Jelly Roll",
+    "John Summit",
+    "Julión Álvarez y su Norteño Banda",
+    "Junior H",
+    "Justin Bieber",
+    "Kali Uchis",
+    "Kapo",
+    "KAROL G",
+    "KATSEYE",
+    "Kehlani",
+    "Kelsea Ballerini",
+    "Kendrick Lamar",
+    "Kendrick Lamar, SZA",
+    "KPop Demon Hunters",
+    "Lady Gaga",
+    "Lainey Wilson",
+    "LE SSERAFIM",
+    "Leon Thomas",
+    "Linkin Park",
+    "Lord Huron",
+    "Luke Combs",
+    "Mariah the Scientist",
+    "Megan Moroney",
+    "Miranda Lambert",
+    "MOLIY",
+    "Monaleo",
+    "Morgan Wallen",
+    "Morgan Wallen, Tate McRae",
+    "Mumford & Sons",
+    "Natti Natasha",
+    "Netón Vega",
+    "Noah Kahan",
+    "Oasis",
+    "Old Dominion",
+    "Olivia Dean",
+    "PARTYNEXTDOOR",
+    "Peso Pluma",
+    "Peso Pluma, Tito Double P",
+    "PinkPantheress",
+    "PinkPantheress, Zara Larsson",
+    "Playboi Carti",
+    "Playboi Carti, The Weeknd",
+    "PLUTO",
+    "Rascal Flatts",
+    "Rauw Alejandro",
+    "Ravyn Lenae",
+    "RAYE",
+    "Rema",
+    "Riley Green",
+    "Role Model",
+    "ROSALÍA",
+    "ROSALÍA, Björk, Yves Tumor",
+    "Russell Dickerson",
+    "Sabrina Carpenter",
+    "Sam Barber",
+    "Sexyy Red",
+    "Shaboozey",
+    "Shaboozey, Jelly Roll",
+    "Shakira",
+    "SIENNA SPIRO",
+    "Sleep Token",
+    "SOMBR",
+    "Stray Kids",
+    "Sublime",
+    "Summer Walker",
+    "SZA",
+    "Tame Impala",
+    "Tame Impala, JENNIE",
+    "Tate McRae",
+    "Taylor Swift",
+    "Teyana Taylor",
+    "The Lumineers",
+    "The Marías",
+    "The Singing Voices of HUNTR/X: EJAE, Audrey Nuna, Rei Ami",
+    "The Weeknd",
+    "Tito Double P",
+    "TOMORROW X TOGETHER",
+    "Treaty Oak Revival",
+    "Tucker Wetmore",
+    "Twenty One Pilots",
+    "TWICE",
+    "Tyla",
+    "Tyler Childers",
+    "Tyler, The Creator",
+    "Wicked: For Good",
+    "Wizkid",
+    "Wuthering Heights",
+    "YKNIECE",
+    "YKNIECE, Quavo, Metro Boomin, Breskii",
+    "YoungBoy Never Broke Again",
+    "Zac Brown Band",
+    "Zach Bryan",
+    "Zach Top",
+    "Zara Larsson"
+  ],
+  "byCategory": [
+    {
+      "category": "Artist of the Year",
+      "cards": 10,
+      "artists": [
+        "Bad Bunny",
+        "Bruno Mars",
+        "BTS",
+        "Harry Styles",
+        "Justin Bieber",
+        "Kendrick Lamar",
+        "Lady Gaga",
+        "Morgan Wallen",
+        "Sabrina Carpenter",
+        "Taylor Swift"
+      ]
+    },
+    {
+      "category": "New Artist of the Year",
+      "cards": 6,
+      "artists": [
+        "Alex Warren",
+        "Ella Langley",
+        "KATSEYE",
+        "Leon Thomas",
+        "Olivia Dean",
+        "SOMBR"
+      ]
+    },
+    {
+      "category": "Album of the Year",
+      "cards": 10,
+      "artists": [
+        "Cardi B",
+        "Fuerza Regida",
+        "Justin Bieber",
+        "Lady Gaga",
+        "Morgan Wallen",
+        "Olivia Dean",
+        "Playboi Carti",
+        "Sabrina Carpenter",
+        "Tate McRae",
+        "Taylor Swift"
+      ]
+    },
+    {
+      "category": "Song of the Year",
+      "cards": 10,
+      "artists": [
+        "Alex Warren",
+        "Ella Langley",
+        "The Singing Voices of HUNTR/X: EJAE, Audrey Nuna, Rei Ami",
+        "Kehlani",
+        "Leon Thomas",
+        "Morgan Wallen",
+        "Olivia Dean",
+        "Sabrina Carpenter",
+        "SOMBR",
+        "Taylor Swift"
+      ]
+    },
+    {
+      "category": "Collaboration of the Year",
+      "cards": 5,
+      "artists": [
+        "BigXthaPlug, Bailey Zimmerman",
+        "David Guetta, Teddy Swims, Tones And I",
+        "Morgan Wallen, Tate McRae",
+        "PinkPantheress, Zara Larsson",
+        "Shaboozey, Jelly Roll"
+      ]
+    },
+    {
+      "category": "Social Song of the Year",
+      "cards": 5,
+      "artists": [
+        "Disco Lines, Tinashe",
+        "PinkPantheress",
+        "Role Model",
+        "Tyla",
+        "Zara Larsson"
+      ]
+    },
+    {
+      "category": "Best Music Video",
+      "cards": 5,
+      "artists": [
+        "KATSEYE",
+        "ROSALÍA, Björk, Yves Tumor",
+        "Sabrina Carpenter",
+        "Taylor Swift",
+        "Tyla"
+      ]
+    },
+    {
+      "category": "Best Soundtrack",
+      "cards": 5,
+      "artists": [
+        "F1 The Album",
+        "Hazbin Hotel: Season Two",
+        "KPop Demon Hunters",
+        "Wicked: For Good",
+        "Wuthering Heights"
+      ]
+    },
+    {
+      "category": "Tour of the Year",
+      "cards": 5,
+      "artists": [
+        "Beyoncé",
+        "Kendrick Lamar, SZA",
+        "Lady Gaga",
+        "Oasis",
+        "Shakira"
+      ]
+    },
+    {
+      "category": "Breakout Tour",
+      "cards": 5,
+      "artists": [
+        "Benson Boone",
+        "Kali Uchis",
+        "The Marías",
+        "Megan Moroney",
+        "Sleep Token"
+      ]
+    },
+    {
+      "category": "Breakthrough Album of the Year",
+      "cards": 3,
+      "artists": [
+        "Olivia Dean",
+        "SOMBR",
+        "Zara Larsson"
+      ]
+    },
+    {
+      "category": "Throwback Song of the Year",
+      "cards": 3,
+      "artists": [
+        "4 Non Blondes",
+        "Black Eyed Peas",
+        "Goo Goo Dolls"
+      ]
+    },
+    {
+      "category": "Best Vocal Performance",
+      "cards": 5,
+      "artists": [
+        "Alex Warren",
+        "The Singing Voices of HUNTR/X: EJAE, Audrey Nuna, Rei Ami",
+        "Lady Gaga",
+        "RAYE",
+        "SIENNA SPIRO"
+      ]
+    },
+    {
+      "category": "Song of the Summer",
+      "cards": 10,
+      "artists": [
+        "Alex Warren",
+        "Bella Kay",
+        "BTS",
+        "Ella Langley",
+        "Harry Styles",
+        "Noah Kahan",
+        "PinkPantheress, Zara Larsson",
+        "SOMBR",
+        "Tame Impala, JENNIE",
+        "Taylor Swift"
+      ]
+    },
+    {
+      "category": "Best Male Pop Artist",
+      "cards": 5,
+      "artists": [
+        "Alex Warren",
+        "Benson Boone",
+        "Ed Sheeran",
+        "Harry Styles",
+        "Justin Bieber"
+      ]
+    },
+    {
+      "category": "Best Female Pop Artist",
+      "cards": 5,
+      "artists": [
+        "Lady Gaga",
+        "Olivia Dean",
+        "Sabrina Carpenter",
+        "Tate McRae",
+        "Taylor Swift"
+      ]
+    },
+    {
+      "category": "Breakthrough Pop Artist",
+      "cards": 3,
+      "artists": [
+        "KATSEYE",
+        "SIENNA SPIRO",
+        "Zara Larsson"
+      ]
+    },
+    {
+      "category": "Best Pop Song",
+      "cards": 5,
+      "artists": [
+        "Alex Warren",
+        "The Singing Voices of HUNTR/X: EJAE, Audrey Nuna, Rei Ami",
+        "Olivia Dean",
+        "Sabrina Carpenter",
+        "Taylor Swift"
+      ]
+    },
+    {
+      "category": "Best Pop Album",
+      "cards": 5,
+      "artists": [
+        "Lady Gaga",
+        "Olivia Dean",
+        "Sabrina Carpenter",
+        "Tate McRae",
+        "Taylor Swift"
+      ]
+    },
+    {
+      "category": "Best Male Country Artist",
+      "cards": 5,
+      "artists": [
+        "Jelly Roll",
+        "Luke Combs",
+        "Morgan Wallen",
+        "Riley Green",
+        "Shaboozey"
+      ]
+    },
+    {
+      "category": "Best Female Country Artist",
+      "cards": 5,
+      "artists": [
+        "Ella Langley",
+        "Kelsea Ballerini",
+        "Lainey Wilson",
+        "Megan Moroney",
+        "Miranda Lambert"
+      ]
+    },
+    {
+      "category": "Best Country Duo or Group",
+      "cards": 5,
+      "artists": [
+        "Brooks & Dunn",
+        "Old Dominion",
+        "Rascal Flatts",
+        "Treaty Oak Revival",
+        "Zac Brown Band"
+      ]
+    },
+    {
+      "category": "Breakthrough Country Artist",
+      "cards": 3,
+      "artists": [
+        "Sam Barber",
+        "Tucker Wetmore",
+        "Zach Top"
+      ]
+    },
+    {
+      "category": "Best Country Song",
+      "cards": 5,
+      "artists": [
+        "BigXthaPlug, Bailey Zimmerman",
+        "Ella Langley",
+        "Morgan Wallen",
+        "Russell Dickerson",
+        "Shaboozey"
+      ]
+    },
+    {
+      "category": "Best Country Album",
+      "cards": 5,
+      "artists": [
+        "BigXthaPlug",
+        "Megan Moroney",
+        "Morgan Wallen",
+        "Sam Barber",
+        "Tucker Wetmore"
+      ]
+    },
+    {
+      "category": "Best Male Hip-Hop Artist",
+      "cards": 5,
+      "artists": [
+        "Don Toliver",
+        "Kendrick Lamar",
+        "Playboi Carti",
+        "Tyler, The Creator",
+        "YoungBoy Never Broke Again"
+      ]
+    },
+    {
+      "category": "Best Female Hip-Hop Artist",
+      "cards": 5,
+      "artists": [
+        "Cardi B",
+        "Doechii",
+        "GloRilla",
+        "Sexyy Red",
+        "YKNIECE"
+      ]
+    },
+    {
+      "category": "Breakthrough Hip-Hop Artist",
+      "cards": 3,
+      "artists": [
+        "EsDeeKid",
+        "Monaleo",
+        "PLUTO"
+      ]
+    },
+    {
+      "category": "Best Hip-Hop Song",
+      "cards": 5,
+      "artists": [
+        "Cardi B",
+        "Drake",
+        "Gunna, Burna Boy",
+        "Playboi Carti, The Weeknd",
+        "YKNIECE, Quavo, Metro Boomin, Breskii"
+      ]
+    },
+    {
+      "category": "Best Hip-Hop Album",
+      "cards": 5,
+      "artists": [
+        "Cardi B",
+        "Don Toliver",
+        "Gunna",
+        "Playboi Carti",
+        "YoungBoy Never Broke Again"
+      ]
+    },
+    {
+      "category": "Best Male R&B Artist",
+      "cards": 5,
+      "artists": [
+        "Bruno Mars",
+        "Chris Brown",
+        "Daniel Caesar",
+        "PARTYNEXTDOOR",
+        "The Weeknd"
+      ]
+    },
+    {
+      "category": "Best Female R&B Artist",
+      "cards": 5,
+      "artists": [
+        "Kehlani",
+        "Summer Walker",
+        "SZA",
+        "Teyana Taylor",
+        "Tyla"
+      ]
+    },
+    {
+      "category": "Breakthrough R&B Artist",
+      "cards": 3,
+      "artists": [
+        "Leon Thomas",
+        "Mariah the Scientist",
+        "Ravyn Lenae"
+      ]
+    },
+    {
+      "category": "Best R&B Song",
+      "cards": 5,
+      "artists": [
+        "Bruno Mars",
+        "Chris Brown, Bryson Tiller",
+        "Kehlani",
+        "Leon Thomas",
+        "Mariah the Scientist"
+      ]
+    },
+    {
+      "category": "Best R&B Album",
+      "cards": 5,
+      "artists": [
+        "Bruno Mars",
+        "Justin Bieber",
+        "Leon Thomas",
+        "Mariah the Scientist",
+        "Summer Walker"
+      ]
+    },
+    {
+      "category": "Best Male Latin Artist",
+      "cards": 5,
+      "artists": [
+        "Bad Bunny",
+        "Junior H",
+        "Peso Pluma",
+        "Rauw Alejandro",
+        "Tito Double P"
+      ]
+    },
+    {
+      "category": "Best Female Latin Artist",
+      "cards": 5,
+      "artists": [
+        "Gloria Estefan",
+        "KAROL G",
+        "Natti Natasha",
+        "ROSALÍA",
+        "Shakira"
+      ]
+    },
+    {
+      "category": "Best Latin Duo/Group",
+      "cards": 5,
+      "artists": [
+        "Clave Especial",
+        "Fuerza Regida",
+        "Grupo Firme",
+        "Grupo Frontera",
+        "Julión Álvarez y su Norteño Banda"
+      ]
+    },
+    {
+      "category": "Breakthrough Latin Artist",
+      "cards": 3,
+      "artists": [
+        "Beéle",
+        "Kapo",
+        "Netón Vega"
+      ]
+    },
+    {
+      "category": "Best Latin Song",
+      "cards": 5,
+      "artists": [
+        "Bad Bunny",
+        "benny blanco, Selena Gomez, The Marías",
+        "Fuerza Regida",
+        "Fuerza Regida, Grupo Frontera",
+        "KAROL G"
+      ]
+    },
+    {
+      "category": "Best Latin Album",
+      "cards": 5,
+      "artists": [
+        "Fuerza Regida",
+        "KAROL G",
+        "Netón Vega",
+        "Peso Pluma, Tito Double P",
+        "ROSALÍA"
+      ]
+    },
+    {
+      "category": "Best Rock/Alternative Artist",
+      "cards": 5,
+      "artists": [
+        "Deftones",
+        "Linkin Park",
+        "The Marías",
+        "Sleep Token",
+        "Twenty One Pilots"
+      ]
+    },
+    {
+      "category": "Breakthrough Rock/Alternative Artist",
+      "cards": 3,
+      "artists": [
+        "Geese",
+        "Gigi Perez",
+        "SOMBR"
+      ]
+    },
+    {
+      "category": "Best Rock/Alternative Song",
+      "cards": 5,
+      "artists": [
+        "Noah Kahan",
+        "Linkin Park",
+        "SOMBR",
+        "Sublime",
+        "Tame Impala"
+      ]
+    },
+    {
+      "category": "Best Rock/Alternative Album",
+      "cards": 5,
+      "artists": [
+        "Sleep Token",
+        "SOMBR",
+        "Tame Impala",
+        "Twenty One Pilots",
+        "Zach Bryan"
+      ]
+    },
+    {
+      "category": "Best Dance/Electronic Artist",
+      "cards": 5,
+      "artists": [
+        "Calvin Harris",
+        "David Guetta",
+        "Fred again..",
+        "ILLENIUM",
+        "John Summit"
+      ]
+    },
+    {
+      "category": "Best Male K-Pop Artist",
+      "cards": 5,
+      "artists": [
+        "ATEEZ",
+        "BTS",
+        "ENHYPEN",
+        "Stray Kids",
+        "TOMORROW X TOGETHER"
+      ]
+    },
+    {
+      "category": "Best Female K-Pop Artist",
+      "cards": 5,
+      "artists": [
+        "aespa",
+        "BLACKPINK",
+        "ILLIT",
+        "LE SSERAFIM",
+        "TWICE"
+      ]
+    },
+    {
+      "category": "Best Afrobeats Artist",
+      "cards": 5,
+      "artists": [
+        "Burna Boy",
+        "MOLIY",
+        "Rema",
+        "Tyla",
+        "Wizkid"
+      ]
+    },
+    {
+      "category": "Best Americana / Folk Artist",
+      "cards": 5,
+      "artists": [
+        "Lord Huron",
+        "The Lumineers",
+        "Mumford & Sons",
+        "Noah Kahan",
+        "Tyler Childers"
+      ]
+    }
+  ]
+}

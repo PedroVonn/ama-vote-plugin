@@ -23,6 +23,10 @@
     return getAccordionButtons(root).find((button) => button.getAttribute('aria-expanded') === 'true') || null;
   }
 
+  function isCategoryComplete(button) {
+    return Boolean(button && button.querySelector('svg.chakra-icon[viewBox="0 0 24 24"]'));
+  }
+
   function getPanelForButton(button) {
     if (!button) {
       return null;
@@ -68,7 +72,12 @@
   }
 
   function getNomineeNameFromLink(link) {
-    const heading = link && link.querySelector('h1, h2, h3, h4, h5, h6');
+    const heading = link && getNomineeHeading(link);
+    const subtitle = heading && getNomineeSubtitle(heading);
+    if (subtitle) {
+      return subtitle;
+    }
+
     if (heading) {
       return utils.normalizeWhitespace(heading.textContent);
     }
@@ -77,17 +86,36 @@
     return fallback ? utils.normalizeWhitespace(fallback.replace(/-/g, ' ')) : '';
   }
 
+  function getNomineeHeading(link) {
+    return link && link.querySelector('h1, h2, h3, h4, h5, h6');
+  }
+
+  function getNomineeSubtitle(heading) {
+    const container = heading && heading.parentElement;
+    if (!container) {
+      return '';
+    }
+
+    const subtitle = Array.from(container.querySelectorAll('p'))
+      .map((element) => utils.normalizeWhitespace(element.textContent))
+      .find(Boolean);
+
+    return subtitle || '';
+  }
+
+  function getNomineeTitleFromLink(link) {
+    const heading = link && getNomineeHeading(link);
+    return heading ? utils.normalizeWhitespace(heading.textContent) : getNomineeNameFromLink(link);
+  }
+
   function getNomineeOptions(scope) {
     return getNomineeLinks(scope).map((link) => ({
       slug: link.getAttribute('data-nominee') || '',
       href: link.getAttribute('href') || '',
       name: getNomineeNameFromLink(link),
+      title: getNomineeTitleFromLink(link),
       element: link
     }));
-  }
-
-  function getVisibleNomineeNames(scope) {
-    return utils.uniqueStrings(getNomineeOptions(scope).map((nominee) => nominee.name));
   }
 
   function getPlusButton(scope) {
@@ -133,13 +161,13 @@
     isElementVisible,
     getAccordionButtons,
     getExpandedAccordionButton,
+    isCategoryComplete,
     getPanelForButton,
     getCategoryLabel,
     findRemainingVotesElement,
     getRemainingVotes,
     getNomineeLinks,
     getNomineeOptions,
-    getVisibleNomineeNames,
     getPlusButton,
     getVoteButton,
     getNomineePanelHeading,

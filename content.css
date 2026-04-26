@@ -1,32 +1,48 @@
 .ama-vote-helper-fill-all {
   appearance: none;
-  border: 0;
+  border: 1px solid #d9d3cb;
   border-radius: 999px;
-  padding: 0.92rem 1.25rem;
-  font: 600 0.84rem/1.1 "Trebuchet MS", "Segoe UI", sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #fff7e8;
-  background:
-    linear-gradient(135deg, rgba(136, 16, 53, 0.96), rgba(239, 107, 61, 0.98)),
-    #7b1438;
-  box-shadow:
-    0 14px 32px rgba(114, 15, 53, 0.26),
-    inset 0 1px 0 rgba(255, 244, 218, 0.28);
+  padding: 0.86rem 1.16rem;
+  color: #202020;
+  background: #fffdfc;
+  box-shadow: 0 8px 22px rgba(32, 32, 32, 0.1);
   cursor: pointer;
-  transition: transform 140ms ease, box-shadow 140ms ease, opacity 140ms ease;
+  font: 800 0.82rem/1.1 "Inter", "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease, border-color 140ms ease, opacity 140ms ease;
+}
+
+.ama-vote-helper-fill-all::before {
+  content: "✓";
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-right: 0.46rem;
+  border: 1px solid #8a9478;
+  border-radius: 999px;
+  color: #8a9478;
+  font-size: 0.72rem;
+  vertical-align: -0.18rem;
 }
 
 .ama-vote-helper-fill-all:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow:
-    0 18px 38px rgba(114, 15, 53, 0.32),
-    inset 0 1px 0 rgba(255, 244, 218, 0.36);
+  border-color: #c8c1b8;
+  background: #faf8f4;
+  box-shadow: 0 12px 28px rgba(32, 32, 32, 0.13);
+}
+
+.ama-vote-helper-fill-all:focus-visible {
+  outline: 3px solid rgba(138, 148, 120, 0.18);
+  outline-offset: 2px;
 }
 
 .ama-vote-helper-fill-all:disabled {
   cursor: wait;
-  opacity: 0.72;
+  opacity: 0.68;
+  box-shadow: none;
 }
 
 .ama-vote-helper-hud {
@@ -35,16 +51,14 @@
   bottom: 18px;
   z-index: 2147483647;
   width: min(320px, calc(100vw - 36px));
-  padding: 14px 14px 12px;
-  border: 1px solid rgba(255, 240, 222, 0.35);
-  border-radius: 20px;
-  color: #fff7ef;
-  background:
-    radial-gradient(circle at top left, rgba(255, 182, 135, 0.2), transparent 42%),
-    linear-gradient(160deg, rgba(34, 10, 20, 0.96), rgba(96, 19, 48, 0.95));
-  box-shadow: 0 18px 60px rgba(25, 9, 18, 0.42);
-  backdrop-filter: blur(18px);
-  font-family: Georgia, "Times New Roman", serif;
+  padding: 15px;
+  border: 1px solid #ddd8d1;
+  border-radius: 18px;
+  color: #202020;
+  background: rgba(255, 253, 252, 0.96);
+  box-shadow: 0 18px 42px rgba(32, 32, 32, 0.14);
+  backdrop-filter: blur(16px);
+  font-family: "Inter", "SF Pro Text", "Segoe UI", system-ui, sans-serif;
 }
 
 .ama-vote-helper-hud[hidden] {
@@ -52,51 +66,76 @@
 }
 
 .ama-vote-helper-hud-title {
-  margin: 0 0 0.35rem;
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(255, 228, 205, 0.82);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.45rem;
+  color: #66625d;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.ama-vote-helper-hud-title::before {
+  content: "♪";
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  color: #202020;
+  background: #faf8f4;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.92rem;
 }
 
 .ama-vote-helper-hud-status {
   margin: 0;
-  font-size: 1.08rem;
-  font-weight: 700;
+  font: 500 1.18rem/1.15 "Bodoni 72", Didot, Baskerville, "Libre Baskerville", Georgia, "Times New Roman", serif;
+  color: #202020;
 }
 
 .ama-vote-helper-hud-meta {
-  margin: 0.6rem 0 0;
-  font-size: 0.92rem;
+  margin: 0.62rem 0 0;
+  color: #66625d;
+  font-size: 0.88rem;
   line-height: 1.45;
-  color: rgba(255, 240, 233, 0.9);
 }
 
 .ama-vote-helper-hud-actions {
   display: flex;
   gap: 0.5rem;
-  margin-top: 0.85rem;
+  margin-top: 0.9rem;
 }
 
 .ama-vote-helper-hud-stop,
 .ama-vote-helper-hud-dismiss {
   appearance: none;
   border-radius: 999px;
-  padding: 0.7rem 0.95rem;
-  border: 0;
-  font: 700 0.76rem/1 "Trebuchet MS", "Segoe UI", sans-serif;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  padding: 0.68rem 0.9rem;
+  border: 1px solid #ddd8d1;
   cursor: pointer;
+  font: 700 0.74rem/1 "Inter", "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .ama-vote-helper-hud-stop {
-  background: #fff2e0;
-  color: #5c1630;
+  color: #202020;
+  background: #faf8f4;
 }
 
 .ama-vote-helper-hud-dismiss {
-  background: rgba(255, 242, 224, 0.12);
-  color: #fff2e0;
-  border: 1px solid rgba(255, 242, 224, 0.18);
+  color: #66625d;
+  background: #fffdfc;
+}
+
+.ama-vote-helper-hud-stop:hover,
+.ama-vote-helper-hud-dismiss:hover {
+  border-color: #c8c1b8;
+}
+
+.ama-vote-helper-hud-stop:focus-visible,
+.ama-vote-helper-hud-dismiss:focus-visible {
+  outline: 3px solid rgba(138, 148, 120, 0.18);
+  outline-offset: 2px;
 }

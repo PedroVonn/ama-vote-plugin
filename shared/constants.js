@@ -1,6 +1,5 @@
 (function attachConstants(globalScope) {
   const MESSAGE_TYPES = {
-    GET_PAGE_NOMINEES: 'GET_PAGE_NOMINEES',
     START_AUTO_VOTE: 'START_AUTO_VOTE',
     STOP_AUTO_VOTE: 'STOP_AUTO_VOTE',
     GET_RUN_STATUS: 'GET_RUN_STATUS'
