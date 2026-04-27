@@ -1,1 +1,13 @@
 node_modules/
+
+# for development
+ama_structure/
+icons/72e92c1e-3fa7-48e2-8303-87db39d5d2e7.png
+icons/get_icons.py
+new_design/
+scripts/
+test/
+design.md
+
+# codex
+.codex
